@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -10,8 +10,8 @@ const inter = Inter({
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const serif = Source_Serif_4({
+  variable: "--font-serif",
   subsets: ["latin"],
   display: "swap",
 });
@@ -19,6 +19,8 @@ const manrope = Manrope({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#10243A",
 };
 
 export const metadata: Metadata = {
@@ -40,6 +42,10 @@ export const metadata: Metadata = {
   authors: [{ name: "Mir Global" }],
 };
 
+// Runs before first paint: enables scroll-reveal styles only when JS is available.
+// If the app has not hydrated within 4s, reveal everything so content is never hidden.
+const revealBootstrap = `(function(){var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!d.hasAttribute('data-hydrated')){d.classList.remove('js')}},4000)})();`;
+
 export default function RootLayout({
   children,
 }: {
@@ -48,11 +54,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${manrope.variable} h-full antialiased`}
+      className={`${inter.variable} ${serif.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-[#F7F7F3] text-[#10243A] font-sans selection:bg-[#173B59] selection:text-[#F7F7F3]">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: revealBootstrap }} />
+      </head>
+      <body className="min-h-full flex flex-col bg-[#F7F7F3] text-[#10243A] font-sans">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow"
+        >
+          Skip to content
+        </a>
         <Navbar />
-        <main className="flex-grow pt-[69px]">{children}</main>
+        <main id="main" className="flex-grow pt-[var(--nav-height)]">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

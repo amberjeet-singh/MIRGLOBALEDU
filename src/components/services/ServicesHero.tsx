@@ -1,63 +1,79 @@
 import React from "react";
 import Image from "next/image";
-import { Button } from "@/components/ui/Button";
-import { ArrowUpRight } from "lucide-react";
+import { Parallax } from "@/components/ui/Parallax";
+import Link from "next/link";
+import { ArrowDown } from "lucide-react";
+import { services } from "@/data/services";
 
+const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
+
+/** Page header: headline, wide campus photograph and a jump index to the four services. */
 export function ServicesHero() {
   return (
-    <section className="relative overflow-hidden bg-[#F7F7F3] border-b border-[#E8EBEF] pt-12 pb-20 md:pt-16 md:pb-28 lg:pt-20 lg:pb-32">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Text Content */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-semibold tracking-wider uppercase bg-[#E8EBEF] text-[#173B59]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#173B59]" />
-              <span>Our Practice Areas</span>
-            </div>
-
-            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold text-[#10243A] tracking-tight leading-[1.14]">
-              Comprehensive Internationalisation Solutions for Universities.
-            </h1>
-
-            <p className="text-base sm:text-lg md:text-xl text-[#426987] leading-relaxed max-w-2xl font-normal">
-              From identifying international university partners to coordinating
-              mobility programmes and institutional delegations, Mir Global
-              helps universities turn internationalisation priorities into
-              structured action.
+    <section className="border-b border-[var(--hairline)] bg-[#F7F7F3] pt-14 sm:pt-20 lg:pt-24">
+      <div className="container-page">
+        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-8">
+            <p className="eyebrow animate-rise mb-7 text-[#426987]" style={delay(80)}>
+              Our services
             </p>
-
-            <div className="pt-2">
-              <Button
-                href="/about#contact"
-                size="lg"
-                variant="primary"
-                icon={<ArrowUpRight className="w-4 h-4 text-[#6D9B98]" />}
-              >
-                Discuss Your Requirements
-              </Button>
-            </div>
+            <h1 className="text-display-inner animate-rise wrap-break-word text-[#10243A]" style={delay(180)}>
+              Internationalisation support,
+              from strategy to delivery.
+            </h1>
           </div>
-
-          {/* Hero Image */}
-          <div className="lg:col-span-5">
-            <div className="relative rounded-xl overflow-hidden shadow-xl border border-[#E8EBEF] aspect-4/3 sm:aspect-16/10 lg:aspect-4/3">
-              <Image
-                src="/images/services-hero.jpg"
-                alt="Institutional collaboration and academic conference"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-[#10243A]/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 text-white text-xs font-medium">
-                Structured B2B advisory for institutional international engagement
-              </div>
-            </div>
-          </div>
+          <p
+            className="text-lead animate-rise text-[#426987] lg:col-span-4 lg:pb-2"
+            style={delay(320)}
+          >
+            From finding the right partners to running delegations, we help universities turn
+            international priorities into structured action.
+          </p>
         </div>
+      </div>
+
+      <div className="container-page mt-12 lg:mt-16">
+        <div className="animate-unveil relative aspect-[16/10] overflow-hidden bg-[#E8EBEF] sm:aspect-[21/8]" style={delay(300)}>
+          <Parallax mode="pass" range={7}>
+            <Image
+              src="/images/hero-campus.jpg"
+              alt="Graduates celebrating on an international university campus"
+              fill
+              priority
+              sizes="(max-width: 1344px) 100vw, 1344px"
+              className="photo animate-settle object-cover object-[center_62%]"
+            />
+          </Parallax>
+          <div className="absolute inset-0 bg-[#0B1B2C]/10" />
+        </div>
+
+        <nav
+          aria-label="Service areas"
+          className="animate-rise grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+          style={delay(520)}
+        >
+          {services.map((s) => (
+            <Link
+              key={s.id}
+              href={`#${s.id}`}
+              className="group relative flex items-start justify-between gap-4 border-b border-[var(--hairline)] py-6 sm:pr-8 lg:border-b-0"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-[#10243A] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+              />
+              <span>
+                <span className="block font-heading text-sm text-[#6D9B98]">{s.number}</span>
+                <span className="mt-1.5 block text-[15px] font-medium text-[#10243A]">{s.shortTitle}</span>
+              </span>
+              <ArrowDown
+                aria-hidden="true"
+                className="mt-1 h-4 w-4 shrink-0 text-[#426987] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-1 group-hover:text-[#10243A]"
+              />
+            </Link>
+          ))}
+        </nav>
       </div>
     </section>
   );
 }
-

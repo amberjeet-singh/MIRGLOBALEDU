@@ -1,150 +1,148 @@
-import {
-  ServiceItem,
-  ProcessStep,
-  FeatureBlock,
-  AudienceItem,
-  ValueItem,
-} from "@/types";
+import { ServiceItem, ProcessStep, AudienceItem, ValueItem } from "@/types";
 
 export const services: ServiceItem[] = [
   {
     id: "international-partnerships",
+    number: "01",
     title: "International University Partnerships",
-    shortDescription:
-      "Identify suitable global institutions, facilitate institutional introductions, and support collaboration development.",
-    fullDescription:
-      "Build meaningful institutional relationships through structured partner identification, introductions and collaboration development.",
-    image: "/images/service-partnerships.jpg",
-    imageAlt: "International academic leaders in a formal partnership discussion",
-    iconName: "Globe",
+    shortTitle: "University Partnerships",
+    summary:
+      "Identify the right global institutions, build connections and develop meaningful academic collaborations.",
+    highlights: [
+      "Global partner identification",
+      "Institutional introductions",
+      "Collaboration and MoU development",
+    ],
     activities: [
       "Overseas university identification",
       "Partner database development",
       "Institutional introductions",
       "International meeting coordination",
-      "Collaboration framework support",
       "MoU coordination and follow-up",
-      "Development of active collaborative initiatives",
+      "Active collaborative initiatives",
     ],
     whatThisIncludes: [
       {
-        title: "Partner Landscape Analysis",
-        description:
-          "Assessing international institutions that align academically, culturally, and strategically with your institution's specific disciplines and priorities.",
+        title: "Partner landscape analysis",
+        description: "Institutions that fit your disciplines, culture and strategic priorities.",
       },
       {
-        title: "Targeted Institutional Introductions",
-        description:
-          "Initiating formal and structured dialogue directly between university leaders, deans, and international relations offices.",
+        title: "Targeted introductions",
+        description: "Structured dialogue between leaders, deans and international offices.",
       },
       {
-        title: "Collaboration Framework & MoU Support",
-        description:
-          "Facilitating agreement terms that define tangible milestones and mutual commitments rather than passive, purely symbolic memorandums.",
+        title: "Collaboration frameworks & MoUs",
+        description: "Agreements with real milestones and mutual commitments, not symbolic MoUs.",
       },
       {
-        title: "Active Collaborative Initiative Development",
-        description:
-          "Providing sustained coordination to transition formal institutional agreements into concrete, ongoing academic projects and programmes.",
+        title: "Active initiatives",
+        description: "Ongoing coordination that turns agreements into running academic projects.",
       },
     ],
+    image: "/images/service-partnerships.jpg",
+    imageAlt: "Academic representatives in discussion around a meeting table",
+    imagePosition: "30% center",
   },
   {
     id: "student-faculty-mobility",
+    number: "02",
     title: "Student & Faculty Mobility",
-    shortDescription:
-      "Develop exchange programmes, coordinate summer schools and faculty visits, and support international academic opportunities.",
-    fullDescription:
-      "Create opportunities for international academic exposure through structured student and faculty mobility programmes.",
-    image: "/images/service-mobility.jpg",
-    imageAlt: "University students collaborating on an international campus",
-    iconName: "Users",
+    shortTitle: "Student & Faculty Mobility",
+    summary:
+      "Create international academic exposure through structured exchange programmes for students and faculty.",
+    highlights: [
+      "Semester and short-term exchanges",
+      "International summer schools",
+      "Faculty visits and academic exchange",
+    ],
     activities: [
       "Short-term international programmes",
-      "Semester exchange opportunities",
-      "International summer schools",
-      "Faculty visits and academic exchanges",
+      "Semester exchanges",
+      "Summer schools",
+      "Faculty visits",
       "International internships",
-      "Joint academic projects and collaborative opportunities",
+      "Joint academic projects",
     ],
     whatThisIncludes: [
       {
-        title: "Semester & Reciprocal Exchange Frameworks",
-        description:
-          "Structuring bilateral credit-transfer arrangements, curriculum mappings, and reciprocal fee frameworks for student exchanges.",
+        title: "Semester & reciprocal exchanges",
+        description: "Credit transfer, curriculum mapping and reciprocal fee frameworks.",
       },
       {
-        title: "Short-Term Immersion & Summer Schools",
-        description:
-          "Developing tailored seasonal programmes, specialized academic cohorts, and immersive cross-cultural workshops.",
+        title: "Short-term programmes & summer schools",
+        description: "Seasonal programmes, academic cohorts and cross-cultural workshops.",
       },
       {
-        title: "Faculty Visits & Academic Exchanges",
-        description:
-          "Facilitating reciprocal scholar visits, guest lectures, joint curriculum design sessions, and collaborative research scoping.",
+        title: "Faculty visits & academic exchange",
+        description: "Scholar visits, guest lectures, joint curriculum design and research scoping.",
       },
       {
-        title: "Joint Academic Projects & Internships",
-        description:
-          "Connecting faculties and departments to coordinate international student projects, virtual exchange classrooms, and experiential learning.",
+        title: "Joint projects & internships",
+        description: "International student projects, virtual exchange and experiential learning.",
       },
     ],
+    image: "/images/service-mobility.jpg",
+    imageAlt: "University students working together in a campus library",
+    imagePosition: "center",
   },
   {
     id: "internationalisation-advisory",
+    number: "03",
     title: "Internationalisation Advisory",
-    shortDescription:
-      "Create internationalisation strategies, identify target countries and partners, and build structured activity plans.",
-    fullDescription:
+    shortTitle: "Internationalisation Advisory",
+    summary:
       "Develop a clear, structured roadmap for strengthening your institution's international engagement.",
-    image: "/images/service-advisory.jpg",
-    imageAlt: "Executive university strategy session around a modern boardroom table",
-    iconName: "Compass",
+    highlights: [
+      "Internationalisation strategy",
+      "Priority-country and partner mapping",
+      "Annual activity planning",
+    ],
     activities: [
-      "Institutional internationalisation planning",
+      "Internationalisation planning",
       "Priority-country identification",
-      "International partner mapping",
+      "Partner mapping",
       "Partner database development",
-      "Annual international activity calendars",
-      "International engagement monitoring frameworks",
+      "Annual activity calendars",
+      "Engagement monitoring frameworks",
     ],
     whatThisIncludes: [
       {
-        title: "Institutional Internationalisation Roadmaps",
-        description:
-          "Aligning institutional strengths, academic ambitions, and accreditation objectives into a cohesive, realistic global strategy.",
+        title: "Internationalisation roadmaps",
+        description: "Strengths, ambitions and accreditation goals aligned into a realistic strategy.",
       },
       {
-        title: "Priority Country & Institutional Mapping",
-        description:
-          "Identifying high-compatibility geographies and university cohorts specifically suited to your university's fields of excellence.",
+        title: "Priority country & partner mapping",
+        description: "Geographies and institutions suited to your fields of excellence.",
       },
       {
-        title: "Structured Partner Databases",
-        description:
-          "Developing bespoke institutional databases with clear categorization of partner strengths, academic fits, and collaboration history.",
+        title: "Structured partner databases",
+        description: "Partners organised by strength, academic fit and collaboration history.",
       },
       {
-        title: "Annual Activity Calendars & Measurement",
-        description:
-          "Establishing practical annual milestones, delegation schedules, and review metrics to maintain ongoing momentum and accountability.",
+        title: "Activity calendars & monitoring",
+        description: "Annual milestones, delegation schedules and review measures.",
       },
     ],
+    image: "/images/about-story.jpg",
+    imageAlt: "Rows of books in a university library",
+    imagePosition: "center",
   },
   {
     id: "delegation-programme-management",
+    number: "04",
     title: "International Delegation & Programme Management",
-    shortDescription:
-      "Coordinate institutional visits, organise meetings and workshops, and manage international programme logistics.",
-    fullDescription:
-      "Coordinate institutional engagement through carefully planned visits, meetings and collaborative programmes.",
-    image: "/images/service-delegation.jpg",
-    imageAlt: "Academic delegation attending an international university symposium",
-    iconName: "Briefcase",
+    shortTitle: "Delegations & Programmes",
+    summary:
+      "Plan and coordinate purposeful institutional visits, meetings and collaborative programmes.",
+    highlights: [
+      "Delegation itinerary planning",
+      "Institutional meetings and workshops",
+      "Post-visit follow-up",
+    ],
     activities: [
       "International university visits",
-      "Delegation itinerary planning",
-      "Institutional meeting coordination",
+      "Itinerary planning",
+      "Meeting coordination",
       "Academic workshops",
       "Visiting faculty programmes",
       "Student programme coordination",
@@ -152,175 +150,89 @@ export const services: ServiceItem[] = [
     ],
     whatThisIncludes: [
       {
-        title: "Executive Delegation Itinerary Planning",
-        description:
-          "Designing purposeful, outcome-oriented visit itineraries for university leaders, deans, and senior faculty delegations.",
+        title: "Delegation itineraries",
+        description: "Outcome-focused visits for university leaders, deans and senior faculty.",
       },
       {
-        title: "Institutional Meetings & Roundtables",
-        description:
-          "Handling meeting protocols, agenda structuring, and institutional presentation alignment between counterpart institutions.",
+        title: "Institutional meetings & roundtables",
+        description: "Protocols, agendas and presentation alignment between institutions.",
       },
       {
-        title: "Visiting Scholar & Programme Logistics",
-        description:
-          "Providing end-to-end coordination support for hosting international visiting faculty, researchers, and student groups.",
+        title: "Visiting scholar & programme logistics",
+        description: "End-to-end support for visiting faculty, researchers and student groups.",
       },
       {
-        title: "Post-Visit Action Tracking & Continuity",
-        description:
-          "Ensuring action items, working committees, and collaborative proposals maintain structured momentum following formal delegation visits.",
+        title: "Post-visit continuity",
+        description: "Action items and proposals that keep momentum after the visit.",
       },
     ],
+    image: "/images/service-delegation.jpg",
+    imageAlt: "University conference hall prepared for an academic symposium",
+    imagePosition: "center",
   },
 ];
 
-export const homeApproachSteps: ProcessStep[] = [
+export const approachSteps: ProcessStep[] = [
   {
     step: "01",
-    title: "DISCOVER",
-    description:
-      "Understand institutional priorities, academic interests and internationalisation objectives.",
-    details:
-      "We begin by understanding your university's academic disciplines, current international footprint, and institutional goals.",
+    title: "Discover",
+    description: "Understand your academic strengths, priorities and international goals.",
   },
   {
     step: "02",
-    title: "CONNECT",
-    description:
-      "Identify relevant institutions and facilitate meaningful introductions.",
-    details:
-      "We map suitable global universities, curate targeted institutional shortlists, and initiate structured leadership introductions.",
+    title: "Connect",
+    description: "Shortlist suitable institutions and make structured introductions.",
   },
   {
     step: "03",
-    title: "COLLABORATE",
-    description:
-      "Support meetings, planning and the development of collaboration frameworks.",
-    details:
-      "We coordinate discussions, align academic objectives, and help establish actionable cooperation agreements and MoUs.",
+    title: "Collaborate",
+    description: "Coordinate discussions and shape actionable agreements and MoUs.",
   },
   {
     step: "04",
-    title: "EXECUTE",
-    description:
-      "Coordinate programmes, institutional activities and follow-up.",
-    details:
-      "We ensure agreements translate into real-world student mobility, faculty exchanges, joint seminars, and sustained engagement.",
-  },
-];
-
-export const servicesHowWeWorkSteps: ProcessStep[] = [
-  {
-    step: "01",
-    title: "Understand",
-    description:
-      "Understand the university's academic interests and internationalisation priorities.",
-  },
-  {
-    step: "02",
-    title: "Plan",
-    description:
-      "Define relevant opportunities, target institutions and programme requirements.",
-  },
-  {
-    step: "03",
-    title: "Coordinate",
-    description:
-      "Facilitate introductions, meetings, planning and collaboration discussions.",
-  },
-  {
-    step: "04",
-    title: "Implement",
-    description:
-      "Support programme coordination, institutional activities and follow-up.",
-  },
-];
-
-export const whyMirGlobalBlocks: FeatureBlock[] = [
-  {
-    number: "01",
-    title: "Strategic Partner Identification",
-    description:
-      "Help universities identify relevant international institutions and opportunities.",
-    iconName: "Search",
-  },
-  {
-    number: "02",
-    title: "Structured Planning",
-    description:
-      "Bring clarity and direction to internationalisation objectives and activities.",
-    iconName: "FileSpreadsheet",
-  },
-  {
-    number: "03",
-    title: "Institutional Coordination",
-    description:
-      "Support communication, meetings and collaboration between institutions.",
-    iconName: "Network",
-  },
-  {
-    number: "04",
-    title: "Programme Execution",
-    description:
-      "Help coordinate mobility programmes, delegations and collaborative activities.",
-    iconName: "CheckCircle2",
+    title: "Execute",
+    description: "Run mobility, faculty and joint programmes, with sustained follow-up.",
   },
 ];
 
 export const audiences: AudienceItem[] = [
   {
-    title: "Indian Universities",
-    description:
-      "Higher education institutions seeking structured, sustainable international engagements and global partner integration.",
-    iconName: "Building2",
+    title: "Indian universities",
+    description: "Central, state, private and deemed universities building global engagement.",
   },
   {
-    title: "International Relations Offices",
-    description:
-      "Institutional teams needing dedicated capacity, partner shortlists, and operational follow-through for global initiatives.",
-    iconName: "Share2",
+    title: "International relations offices",
+    description: "Teams that need partner shortlists, capacity and follow-through.",
   },
   {
-    title: "Academic Departments",
-    description:
-      "Faculties and departments looking to establish reciprocal student exchange, guest faculty visits, and joint academic projects.",
-    iconName: "GraduationCap",
+    title: "Academic departments",
+    description: "Faculties seeking exchanges, guest faculty and joint projects.",
   },
   {
-    title: "Institutional Leadership",
-    description:
-      "Chancellors, Vice-Chancellors, and Deans formulating institutional internationalisation vision and strategic MoUs.",
-    iconName: "Award",
+    title: "Institutional leadership",
+    description: "Vice-Chancellors and Deans shaping internationalisation strategy.",
   },
   {
-    title: "Overseas University Partners",
-    description:
-      "Global institutions seeking vetted, high-quality Indian university partners for student exchange and academic collaboration.",
-    iconName: "Globe2",
+    title: "Overseas universities",
+    description: "Global institutions looking for credible Indian university partners.",
   },
 ];
 
 export const values: ValueItem[] = [
   {
     title: "Trust",
-    description:
-      "Building relationships through reliability and professional conduct.",
+    description: "Relationships built on reliability and professional conduct.",
   },
   {
     title: "Collaboration",
-    description:
-      "Encouraging meaningful engagement between institutions.",
+    description: "Meaningful engagement between institutions.",
   },
   {
     title: "Transparency",
-    description:
-      "Maintaining clarity in communication, coordination and planning.",
+    description: "Clarity in communication, coordination and planning.",
   },
   {
-    title: "Long-Term Perspective",
-    description:
-      "Supporting relationships that can develop into sustained academic engagement.",
+    title: "Long-term perspective",
+    description: "Relationships that grow into sustained academic engagement.",
   },
 ];
-
